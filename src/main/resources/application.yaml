@@ -1,0 +1,45 @@
+
+spring:
+  application:
+    name: ahao-ai-agent
+  # MySQL 数据库配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/ahao-ai-agent
+    username: root
+    password: root
+  session:
+    store-type: redis
+    timeout: 2592000
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      database: 0
+server:
+  port: 8567
+  servlet:
+    session:
+      # cookie 30天过期
+      cookie:
+        max-age: 2592000
+    context-path: /api
+
+# springdoc-openapi 配置
+springdoc:
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.ahao.ahaoaiagent.controller
+# knife4j 接口文档配置
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+mybatis-flex:
+  configuration:
+    map-underscore-to-camel-case: false
+
+
